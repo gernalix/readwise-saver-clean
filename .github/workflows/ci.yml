@@ -37,7 +37,8 @@ jobs:
       - name: Run tests with synthetic fixtures
         run: |
           umask 077
-          export HOME="$(mktemp -d)"
+          HOME="$(mktemp -d)"
+          export HOME
           export XDG_STATE_HOME="$HOME/state" XDG_CONFIG_HOME="$HOME/config"
           python3 -B -m unittest discover -s tests -v
           python3 -B worker.py --help >/dev/null
@@ -83,5 +84,6 @@ jobs:
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Validate service and timer definitions
         run: |
-          export HOME="$(mktemp -d)"
+          HOME="$(mktemp -d)"
+          export HOME
           systemd-analyze verify --man=no --generators=no systemd/readwise-saver.service
