@@ -1,0 +1,21 @@
+[Unit]
+Description=Readwise Saver private Telegram intake
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/lib/readwise-saver
+EnvironmentFile=%h/.config/readwise-saver/telegram.env
+ExecStart=/usr/bin/python3 -B %h/.local/lib/readwise-saver/worker.py serve
+Restart=on-failure
+RestartSec=60
+RestartPreventExitStatus=78
+TimeoutStopSec=200
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target
